@@ -11,31 +11,46 @@
         layout = "us";
         variant = "dvorak";
       };
-      backend = "Inject"; # type the result instead of pasting it via the clipboard
+      show_icon = false;
+      show_notifications = false;
+      backend = "Clipboard"; # type the result instead of pasting it via the clipboard
     };
 
     matches.umlaute.matches = [
       {
         trigger = "aae";
         replace = "ä";
-        propagate_case = true;
+        propagate_case = false;
         word = false;
       }
       {
         trigger = "ooe";
         replace = "ö";
-        propagate_case = true;
+        propagate_case = false;
         word = false;
       }
       {
         trigger = "uue";
         replace = "ü";
-        propagate_case = true;
+        propagate_case = false;
         word = false;
       }
       {
-        trigger = "sss";
-        replace = "ß";
+        trigger = "Aae";
+        replace = "Ä";
+        propagate_case = false;
+        word = false;
+      }
+      {
+        trigger = "Ooe";
+        replace = "Ö";
+        propagate_case = false;
+        word = false;
+      }
+      {
+        trigger = "Uue";
+        replace = "Ü";
+        propagate_case = false;
         word = false;
       }
     ];
