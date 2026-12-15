@@ -16,6 +16,11 @@
       backend = "Clipboard"; # type the result instead of pasting it via the clipboard
     };
 
+    configs.foot = {
+      filter_class = "foot";
+      enable = false;
+    };
+
     matches.umlaute.matches = [
       {
         trigger = "aae";
