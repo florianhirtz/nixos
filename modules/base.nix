@@ -4,9 +4,15 @@
 {
   # ---- Nix itself ---------------------------------------------------------
   nix.settings = {
-    experimental-features = [ "nix-command" "flakes" ];
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
     auto-optimise-store = true;
-    trusted-users = [ "root" username ];
+    trusted-users = [
+      "root"
+      username
+    ];
   };
 
   # Delete old generations weekly so the disk doesn't fill up.
@@ -40,6 +46,8 @@
       "networkmanager"
       "video"
       "audio"
+      "input"
+      "uinput"
     ];
     # The password you set in the installer is kept. To set it again: `passwd`
   };
