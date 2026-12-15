@@ -1,0 +1,77 @@
+{ pkgs, username, ... }:
+
+# Everything a plain, usable system needs: user, locale, network, nix settings.
+{
+  # ---- Nix itself ---------------------------------------------------------
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    auto-optimise-store = true;
+    trusted-users = [ "root" username ];
+  };
+
+  # Delete old generations weekly so the disk doesn't fill up.
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+
+  # ---- Locale / time ----------------------------------------------------
+  # CHANGE ME: copy these from the /etc/nixos/configuration.nix the installer
+  # wrote (it used what you picked in the installer).
+  # List zones with `timedatectl list-timezones`.
+  time.timeZone = "Europe/Zurich";
+  i18n.defaultLocale = "en_US.UTF-8";
+  # i18n.extraLocaleSettings = { LC_TIME = "de_DE.UTF-8"; LC_PAPER = "de_DE.UTF-8"; };
+  console.keyMap = "dvorak"; # TTY keyboard layout; the Hyprland layout is in home/hyprland.nix
+
+  # ---- Networking -------------------------------------------------------
+  networking.networkmanager.enable = true; # use `nmtui` for Wi-Fi in the terminal
+  networking.firewall.enable = true;
+
+  # ---- Your user --------------------------------------------------------
+  programs.zsh.enable = true; # needed system-wide so zsh can be a login shell
+  users.users.${username} = {
+    isNormalUser = true;
+    description = username;
+    shell = pkgs.zsh;
+    extraGroups = [
+      "wheel" # sudo
+      "networkmanager"
+      "video"
+      "audio"
+    ];
+    # The password you set in the installer is kept. To set it again: `passwd`
+  };
+
+  # ---- Sound (PipeWire) ---------------------------------------------------
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+  };
+
+  # ---- Misc services ------------------------------------------------------
+  services.fwupd.enable = true; # firmware updates: `fwupdmgr update`
+  services.fstrim.enable = true; # weekly SSD TRIM
+  hardware.bluetooth.enable = true;
+  services.blueman.enable = true;
+  zramSwap.enable = true; # compressed swap in RAM, no swap partition needed
+
+  # ---- Minimal system-wide tools (user tools live in home/) ---------------
+  environment.systemPackages = with pkgs; [
+    git
+    neovim # so root has an editor too
+    wget
+    curl
+    unzip
+    pciutils # lspci
+    usbutils # lsusb
+    file
+    htop
+  ];
+
+  environment.variables.EDITOR = "nvim";
+}
