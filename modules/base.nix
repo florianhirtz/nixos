@@ -37,6 +37,7 @@
 
   # ---- Your user --------------------------------------------------------
   programs.zsh.enable = true; # needed system-wide so zsh can be a login shell
+  hardware.uinput.enable = true; # creates the uinput group plus a udev rule
   users.users.${username} = {
     isNormalUser = true;
     description = username;
