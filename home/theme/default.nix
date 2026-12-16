@@ -12,7 +12,7 @@
 # so any module can write `{ theme, ... }:` and use `theme.fg`, `theme.bg`, ...
 let
   palettes = import ./palettes.nix;
-  mode = osConfig.theme.mode; # set in hosts/desktop/configuration.nix, flipped by theme-toggle
+  mode = osConfig.theme.active;
   t = palettes.${mode};
   isDark = t.variant == "dark";
 

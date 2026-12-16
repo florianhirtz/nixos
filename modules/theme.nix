@@ -48,21 +48,33 @@ let
   };
 in
 {
-  options.theme.mode = lib.mkOption {
-    type = lib.types.enum [
-      "light"
-      "dark"
-    ];
-    default = "light";
-    description = "Color mode the system boots into.";
+  options.theme = {
+    mode = lib.mkOption {
+      type = lib.types.enum [
+        "light"
+        "dark"
+      ];
+      default = "light";
+      description = "Color mode the system boots into.";
+    };
+    # Internal: the mode this particular build shows. Equal to `mode` for the
+    # base system, flipped in the specialisation. Don't set it yourself.
+    active = lib.mkOption {
+      type = lib.types.enum [
+        "light"
+        "dark"
+      ];
+      default = cfg.mode;
+      internal = true;
+    };
   };
 
   config = {
-    environment.etc."theme-mode".text = cfg.mode;
+    environment.etc."theme-mode".text = cfg.active;
     environment.systemPackages = [ toggle ];
 
     # The other mode, prebuilt. Also shows up as an extra entry in GRUB.
-    specialisation.${other}.configuration.theme.mode = lib.mkForce other;
+    specialisation.${other}.configuration.theme.active = lib.mkForce other;
 
     # Let theme-toggle switch without a password prompt (only these two commands)
     security.sudo.extraRules = [
