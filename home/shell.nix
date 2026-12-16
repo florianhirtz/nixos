@@ -41,8 +41,8 @@
       # Fast mode switch for vi keys
       KEYTIMEOUT=1
       # Streamlink starts without attached terminal
-      sl() {
-        setsid -f streamlink "$@" >/dev/null 2>&1
+      twitch() {
+        setsid -f streamlink twitch.tv/"$@" >/dev/null 2>&1
       }
     '';
   };
