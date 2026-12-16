@@ -11,6 +11,7 @@
     ./streamlink.nix
     ./theme
     ./firefox.nix
+    ./thunderbird.nix
   ];
 
   home.username = username;
