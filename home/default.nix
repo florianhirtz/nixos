@@ -40,16 +40,24 @@
 
   programs.git = {
     enable = true;
-    # CHANGE ME
     settings = {
       user.name = "florianhirtz";
       user.email = "florianbasil.hirtz@gmail.com";
-      init.defaultBranch = "main";
-      pull.rebase = true;
+      url."git@github.com:".insteadOf = "https://github.com/";
+      gpg.format = "ssh";
+      user.signingkey = "~/.ssh/id_ed25519.pub";
+      commit.gpgsign = true;
     };
   };
 
   programs.lazygit.enable = true;
+
+  programs.ssh = {
+    enable = true;
+    matchBlocks."github.com".identityFile = "~/.ssh/id_ed25519";
+    addKeysToAgent = "yes";
+  };
+  services.ssh-agent.enable = true;
 
   home.pointerCursor = {
     enable = true;
