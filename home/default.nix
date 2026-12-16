@@ -8,6 +8,7 @@
     ./neovim.nix
     ./hyprland.nix
     ./wayland-apps.nix
+    ./streamlink.nix
   ];
 
   home.username = username;
