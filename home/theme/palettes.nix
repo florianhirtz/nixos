@@ -30,7 +30,7 @@ let
     };
 in
 {
-  # ---- Light: Cardboard (github.com/ErikHilbert1/cardboard-theme) -----------
+#  ---- Light: Cardboard (github.com/ErikHilbert1/cardboard-theme) -----------
   light = withBase16 {
     variant = "light"; # tells GTK/Qt/foot which way to lean
 
@@ -66,6 +66,7 @@ in
 
     wallpaper = null; # or e.g. ./wallpapers/light.png (then `git add` it)
   };
+
 
   # ---- Dark: "Cardboard night", a dark take on the same desaturated hues ----
   # Not from the original repo: a starting point, tune it to taste.

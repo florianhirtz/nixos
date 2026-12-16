@@ -33,6 +33,7 @@ in
       mini-nvim # statusline, pairs, surround, ...
       tokyonight-nvim
       nvim-web-devicons
+      claudecode-nvim
     ];
 
     # Language servers & formatters, available only inside neovim.

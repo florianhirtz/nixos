@@ -12,6 +12,7 @@
     ./theme
     ./firefox.nix
     ./thunderbird.nix
+    ./ai.nix
   ];
 
   home.username = username;
@@ -41,6 +42,7 @@
     zotero
     zoom-us
     vesktop
+    feh
   ];
 
   programs.git = {
