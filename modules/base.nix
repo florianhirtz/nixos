@@ -47,8 +47,6 @@
       "networkmanager"
       "video"
       "audio"
-      "input"
-      "uinput"
     ];
     # The password you set in the installer is kept. To set it again: `passwd`
   };

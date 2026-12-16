@@ -8,7 +8,6 @@
     ./neovim.nix
     ./hyprland.nix
     ./wayland-apps.nix
-    ./espanso.nix
   ];
 
   home.username = username;
