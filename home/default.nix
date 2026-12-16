@@ -10,6 +10,7 @@
     ./wayland-apps.nix
     ./streamlink.nix
     ./theme
+    ./firefox.nix
   ];
 
   home.username = username;
@@ -27,7 +28,7 @@
     btop
     fastfetch
     yazi # terminal file manager
-    firefox
+    #firefox
     pavucontrol # sound settings
     networkmanagerapplet
     wl-clipboard # wl-copy / wl-paste
@@ -36,6 +37,7 @@
     slurp # select a screen region
     brightnessctl
     playerctl
+    zotero
   ];
 
   programs.git = {
