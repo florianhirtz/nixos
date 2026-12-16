@@ -54,8 +54,16 @@
 
   programs.ssh = {
     enable = true;
-    matchBlocks."github.com".identityFile = "~/.ssh/id_ed25519";
-    addKeysToAgent = "yes";
+    enableDefaultConfig = false;
+    settings = {
+      "*" = {
+        AddKeysToAgent = "yes";
+      };
+      "github.com" = {
+        IdentityFile = "~/.ssh/id_ed25519";
+        IdentitiesOnly = "yes";
+      };
+    };
   };
   services.ssh-agent.enable = true;
 
