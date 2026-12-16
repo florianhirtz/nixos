@@ -39,6 +39,8 @@
     brightnessctl
     playerctl
     zotero
+    zoom-us
+    vesktop
   ];
 
   programs.git = {
