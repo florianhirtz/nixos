@@ -19,9 +19,11 @@ o.termguicolors = true
 o.clipboard = "unnamedplus" -- uses wl-clipboard
 o.mouse = "a"
 
-vim.cmd.colorscheme("tokyonight-night")
+require("config.colors")
 
 -- Briefly highlight yanked text
 vim.api.nvim_create_autocmd("TextYankPost", {
-  callback = function() vim.hl.on_yank() end,
+	callback = function()
+		vim.hl.on_yank()
+	end,
 })

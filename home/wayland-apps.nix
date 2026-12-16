@@ -1,7 +1,45 @@
-{ ... }:
+{ theme, ... }:
 
 # The small programs around Hyprland: terminal, launcher, bar, notifications,
-# lock screen and idle handling. Colors follow Tokyo Night.
+# lock screen and idle handling. Colors: `theme` is the active palette from
+# theme/palettes.nix (see theme/default.nix).
+let
+  t = theme;
+
+  # foot holds BOTH palettes and switches live when theme-toggle signals it
+  footColors = p: {
+    foreground = p.fg;
+    background = p.bg;
+    selection-foreground = p.fg;
+    selection-background = p.overlay;
+    regular0 = if p.variant == "dark" then p.overlay else p.fg;
+    regular1 = p.red;
+    regular2 = p.green;
+    regular3 = p.yellow;
+    regular4 = p.blue;
+    regular5 = p.magenta;
+    regular6 = p.cyan;
+    regular7 = if p.variant == "dark" then p.fg else p.overlay;
+    bright0 = p.muted;
+    bright1 = p.brightRed;
+    bright2 = p.brightGreen;
+    bright3 = p.brightYellow;
+    bright4 = p.brightBlue;
+    bright5 = p.brightMagenta;
+    bright6 = p.brightCyan;
+    bright7 = if p.variant == "dark" then p.fgStrongest else p.bg;
+    "16" = p.overlay;
+    "17" = p.surface;
+  };
+
+  # Raised "cardboard tile" look for bar modules
+  tile = ''
+    background: #${t.overlay};
+    color: #${t.fg};
+    border: 1px solid #${t.fg};
+    box-shadow: inset 2px -2px 0 0 #${t.surface}, inset -2px 2px 0 0 #${t.bg};
+  '';
+in
 {
   # ---- Terminal -----------------------------------------------------------
   programs.foot = {
@@ -11,28 +49,11 @@
       main = {
         font = "JetBrainsMono Nerd Font:size=11";
         pad = "6x6";
+        initial-color-theme = t.variant;
       };
       mouse.hide-when-typing = "yes";
-      colors = {
-        background = "1a1b26";
-        foreground = "c0caf5";
-        regular0 = "15161e";
-        regular1 = "f7768e";
-        regular2 = "9ece6a";
-        regular3 = "e0af68";
-        regular4 = "7aa2f7";
-        regular5 = "bb9af7";
-        regular6 = "7dcfff";
-        regular7 = "a9b1d6";
-        bright0 = "414868";
-        bright1 = "f7768e";
-        bright2 = "9ece6a";
-        bright3 = "e0af68";
-        bright4 = "7aa2f7";
-        bright5 = "bb9af7";
-        bright6 = "7dcfff";
-        bright7 = "c0caf5";
-      };
+      colors-light = footColors t.palettes.light;
+      colors-dark = footColors t.palettes.dark;
     };
   };
 
@@ -47,14 +68,21 @@
         width = 40;
       };
       colors = {
-        background = "1a1b26ee";
-        text = "c0caf5ff";
-        match = "7aa2f7ff";
-        selection = "292e42ff";
-        selection-text = "c0caf5ff";
-        border = "7aa2f7ff";
+        background = "${t.bg}ff";
+        text = "${t.fg}ff";
+        prompt = "${t.fg}ff";
+        placeholder = "${t.muted}ff";
+        input = "${t.fg}ff";
+        match = "${t.red}ff";
+        selection = "${t.surface}ff";
+        selection-text = "${t.fg}ff";
+        selection-match = "${t.red}ff";
+        border = "${t.fg}ff";
       };
-      border.width = 2;
+      border = {
+        width = 3;
+        radius = 0;
+      };
     };
   };
 
@@ -65,10 +93,19 @@
     settings.main = {
       layer = "top";
       position = "top";
-      height = 26;
-      modules-left = [ "hyprland/workspaces" "hyprland/window" ];
+      height = 32;
+      modules-left = [
+        "hyprland/workspaces"
+        "hyprland/window"
+      ];
       modules-center = [ "clock" ];
-      modules-right = [ "tray" "cpu" "memory" "pulseaudio" "network" ];
+      modules-right = [
+        "tray"
+        "cpu"
+        "memory"
+        "pulseaudio"
+        "network"
+      ];
       clock = {
         format = "{:%a %d.%m  %H:%M}";
         tooltip-format = "<tt>{calendar}</tt>";
@@ -84,17 +121,38 @@
       pulseaudio = {
         format = "{icon} {volume}%";
         format-muted = "󰝟 muted";
-        format-icons.default = [ "" "" "" ];
+        format-icons.default = [
+          ""
+          ""
+          ""
+        ];
         on-click = "pavucontrol";
       };
       tray.spacing = 8;
     };
     style = ''
-      * { font-family: "JetBrainsMono Nerd Font"; font-size: 13px; border: none; border-radius: 0; }
-      window#waybar { background: #1a1b26; color: #c0caf5; }
-      #workspaces button { padding: 0 6px; color: #565f89; }
-      #workspaces button.active { color: #7aa2f7; border-bottom: 2px solid #7aa2f7; }
-      #clock, #cpu, #memory, #pulseaudio, #network, #tray, #window { padding: 0 10px; }
+      * { font-family: "JetBrainsMono Nerd Font"; font-size: 13px; border: none; border-radius: 0; min-height: 0; }
+
+      window#waybar {
+        background: #${t.bar};
+        color: #${t.fg};
+        border-bottom: 2px solid #${t.fg};
+        box-shadow: inset 0 2px 0 0 #${t.bevelLight}, inset 0 -2px 0 0 #${t.bevelDark};
+      }
+
+      #workspaces { margin-left: 4px; }
+      #workspaces button { ${tile} padding: 0 8px; margin: 4px 2px; }
+      #workspaces button.active { background: #${t.bg}; font-weight: bold; }
+      #workspaces button.urgent { background: #${t.brightRed}; }
+      #workspaces button:hover { background: #${t.surface}; }
+
+      #window { color: #${t.barFg}; padding: 0 12px; }
+
+      #clock, #cpu, #memory, #pulseaudio, #network, #tray { ${tile} padding: 0 10px; margin: 4px 3px; }
+      #network { margin-right: 6px; }
+
+      tooltip { background: #${t.bg}; border: 2px solid #${t.fg}; }
+      tooltip label { color: #${t.fg}; }
     '';
   };
 
@@ -103,11 +161,17 @@
     enable = true;
     settings = {
       font = "JetBrainsMono Nerd Font 11";
-      background-color = "#1a1b26";
-      text-color = "#c0caf5";
-      border-color = "#7aa2f7";
+      background-color = "#${t.bg}";
+      text-color = "#${t.fg}";
+      border-color = "#${t.fg}";
+      progress-color = "over #${t.overlay}";
       border-size = 2;
+      border-radius = 0;
       default-timeout = 5000;
+      "urgency=high" = {
+        border-color = "#${t.red}";
+        background-color = "#${t.surface}";
+      };
     };
   };
 
@@ -118,7 +182,7 @@
       general.hide_cursor = true;
       background = [
         {
-          color = "rgb(1a1b26)";
+          color = "rgb(${t.bg})";
         }
       ];
       input-field = [
@@ -127,9 +191,13 @@
           position = "0, -40";
           halign = "center";
           valign = "center";
-          outer_color = "rgb(7aa2f7)";
-          inner_color = "rgb(1a1b26)";
-          font_color = "rgb(c0caf5)";
+          rounding = 0;
+          outline_thickness = 2;
+          outer_color = "rgb(${t.fg})";
+          inner_color = "rgb(${t.surface})";
+          font_color = "rgb(${t.fg})";
+          check_color = "rgb(${t.green})";
+          fail_color = "rgb(${t.red})";
           placeholder_text = "password";
         }
       ];
@@ -137,7 +205,7 @@
         {
           text = "$TIME";
           font_size = 64;
-          color = "rgb(c0caf5)";
+          color = "rgb(${t.fg})";
           position = "0, 80";
           halign = "center";
           valign = "center";

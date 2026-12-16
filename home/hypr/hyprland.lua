@@ -17,6 +17,7 @@
 --   SUPER + e              flip split direction
 --   SUPER + s              scratchpad      SUPER + SHIFT + s  send window there
 --   SUPER + v              clipboard history
+--   SUPER + SHIFT + t      toggle light / dark theme
 --   SUPER + Escape         lock screen
 --   Print / SHIFT + Print  screenshot region / whole screen to clipboard
 --   SUPER + SHIFT + e      log out
@@ -38,21 +39,29 @@ hl.on("hyprland.start", function()
 end)
 
 ---- Look and feel -----------------------------------------------------------
+-- Colors come from ~/.config/hypr/theme.lua, which Home Manager writes from
+-- home/theme/palettes.nix. Fallback values in case it's missing.
+local ok, theme = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/theme.lua")
+if not ok then
+	theme = { active = "4a5353", inactive = "b3b5b2", shadow = "4a5353", bg = "e5dfd3" }
+end
+
 hl.config({
 	general = {
 		gaps_in = 4,
 		gaps_out = 8,
 		border_size = 2,
 		col = {
-			active_border = "rgb(7aa2f7)",
-			inactive_border = "rgb(292e42)",
+			active_border = "rgb(" .. theme.active .. ")",
+			inactive_border = "rgb(" .. theme.inactive .. ")",
 		},
 		layout = "dwindle",
 	},
 
 	decoration = {
 		rounding = 0,
-		shadow = { enabled = false },
+		--shadow = { enabled = false },
+		shadow = { enabled = true, range = 8, render_power = 2, color = "rgba(" .. theme.shadow .. "55)" },
 		blur = { enabled = false },
 	},
 
@@ -62,6 +71,7 @@ hl.config({
 
 	misc = {
 		force_default_wallpaper = 0,
+		background_color = "rgb(" .. theme.bg .. ")", -- shown when there's no wallpaper
 		disable_hyprland_logo = true,
 		disable_splash_rendering = true,
 	},
@@ -100,6 +110,7 @@ bind("m", hl.dsp.window.fullscreen({ mode = "maximized" }))
 bind("space", hl.dsp.window.float({ action = "toggle" }))
 bind("e", hl.dsp.layout("togglesplit"))
 bind("p", hl.dsp.window.pseudo())
+bind("SHIFT + t", hl.dsp.exec_cmd("theme-toggle")) -- light <-> dark
 bind("v", hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"))
 
 -- vim-style focus / move / resize

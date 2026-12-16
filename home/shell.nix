@@ -98,7 +98,6 @@
       bind -T copy-mode-vi v send -X begin-selection
       bind -T copy-mode-vi y send -X copy-pipe-and-cancel "wl-copy"
       bind r source-file ~/.config/tmux/tmux.conf \; display "reloaded"
-      set -g status-style "bg=default,fg=white"
       set -g status-right "#S "
     '';
   };

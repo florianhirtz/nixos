@@ -9,6 +9,7 @@
     ./hyprland.nix
     ./wayland-apps.nix
     ./streamlink.nix
+    ./theme
   ];
 
   home.username = username;
@@ -49,16 +50,6 @@
   };
 
   programs.lazygit.enable = true;
-
-  # Dark theme for GTK apps
-  gtk = {
-    enable = true;
-    theme = {
-      name = "Adwaita-dark";
-      package = pkgs.gnome-themes-extra;
-    };
-  };
-  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 
   home.pointerCursor = {
     enable = true;
