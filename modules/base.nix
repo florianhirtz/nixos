@@ -4,6 +4,8 @@ let
   # UZH VPN (Palo Alto GlobalProtect, portal vpn.uzh.ch, SAML + MFA login).
   # gp-saml-gui opens the UZH login in an embedded browser, then runs
   # `sudo openconnect --protocol=gp` with the resulting cookie.
+  # Auth goes straight to the gateway (same host as the portal): with portal
+  # auth the gateway asks for a second SAML login that openconnect can't do.
   # The HIP report wrapper is only used if the gateway asks for one.
   # Disconnect with Ctrl-C. Extra args are passed on to openconnect.
   uzhVpnPortal = "vpn.uzh.ch";
@@ -14,7 +16,7 @@ let
       pkgs.openconnect
     ];
     text = ''
-      exec gp-saml-gui --portal --sudo-openconnect ${uzhVpnPortal} -- \
+      exec gp-saml-gui --gateway --sudo-openconnect ${uzhVpnPortal} -- \
         --csd-wrapper=${pkgs.openconnect}/libexec/openconnect/hipreport.sh "$@"
     '';
   };
