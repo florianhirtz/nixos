@@ -43,6 +43,7 @@
     zoom-us
     vesktop
     feh
+    gh
   ];
 
   programs.git = {
