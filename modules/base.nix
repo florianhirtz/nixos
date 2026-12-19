@@ -1,5 +1,24 @@
 { pkgs, username, ... }:
 
+let
+  # UZH VPN (Palo Alto GlobalProtect, portal vpn.uzh.ch, SAML + MFA login).
+  # gp-saml-gui opens the UZH login in an embedded browser, then runs
+  # `sudo openconnect --protocol=gp` with the resulting cookie.
+  # The HIP report wrapper is only used if the gateway asks for one.
+  # Disconnect with Ctrl-C. Extra args are passed on to openconnect.
+  uzhVpnPortal = "vpn.uzh.ch";
+  uzh-vpn = pkgs.writeShellApplication {
+    name = "uzh-vpn";
+    runtimeInputs = [
+      pkgs.gp-saml-gui
+      pkgs.openconnect
+    ];
+    text = ''
+      exec gp-saml-gui --portal --sudo-openconnect ${uzhVpnPortal} -- \
+        --csd-wrapper=${pkgs.openconnect}/libexec/openconnect/hipreport.sh "$@"
+    '';
+  };
+in
 # Everything a plain, usable system needs: user, locale, network, nix settings.
 {
   # ---- Nix itself ---------------------------------------------------------
@@ -32,7 +51,7 @@
   console.keyMap = "dvorak"; # TTY keyboard layout; the Hyprland layout is in home/hyprland.nix
 
   # ---- Networking -------------------------------------------------------
-  # Ensure vpnc-script is available for tunnel routing/DNS
+  # systemd-resolved lets VPN tunnels (openconnect's vpnc-script) push their DNS servers
   services.resolved.enable = true;
 
   networking.networkmanager.enable = true; # use `nmtui` for Wi-Fi in the terminal
@@ -86,6 +105,7 @@
     htop
     openconnect
     gp-saml-gui
+    uzh-vpn # connect to the UZH VPN, see the let block at the top
   ];
 
   environment.variables.EDITOR = "nvim";
