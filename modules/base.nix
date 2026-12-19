@@ -32,8 +32,14 @@
   console.keyMap = "dvorak"; # TTY keyboard layout; the Hyprland layout is in home/hyprland.nix
 
   # ---- Networking -------------------------------------------------------
+  # Ensure vpnc-script is available for tunnel routing/DNS
+  services.resolved.enable = true;
+
   networking.networkmanager.enable = true; # use `nmtui` for Wi-Fi in the terminal
   networking.firewall.enable = true;
+  networking.networkmanager.plugins = with pkgs; [
+    networkmanager-openconnect
+  ];
 
   # ---- Your user --------------------------------------------------------
   programs.zsh.enable = true; # needed system-wide so zsh can be a login shell
@@ -78,6 +84,8 @@
     usbutils # lsusb
     file
     htop
+    openconnect
+    gp-saml-gui
   ];
 
   environment.variables.EDITOR = "nvim";

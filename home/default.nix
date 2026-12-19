@@ -44,6 +44,7 @@
     vesktop
     feh
     gh
+    mupdf
   ];
 
   programs.git = {
